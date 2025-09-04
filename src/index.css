@@ -1,0 +1,139 @@
+@theme {
+  --color-cyber-dark: #0D1117;
+  --color-cyber-darker: #161B22;
+  --color-cyber-blue: #00D4FF;
+  --color-cyber-green: #39FF14;
+  --color-cyber-red: #FF073A;
+  --color-cyber-gold: #FFD700;
+  --color-gray-100: #f3f4f6;
+  --color-gray-700: #374151;
+}
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-cyber-dark text-gray-100;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-darker/80 backdrop-blur-md border border-gray-700/60 rounded-xl p-6 relative overflow-hidden transition-all;
+  }
+
+  .glass-panel:hover {
+    @apply transform -translate-y-1 shadow-xl;
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.2);
+  }
+
+  .glass-panel::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyber-blue to-cyber-green opacity-50;
+  }
+
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+  }
+
+  .particle {
+    @apply absolute w-0.5 h-0.5 bg-cyber-blue rounded-full;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.9; }
+    25% { transform: translateY(-10px) translateX(5px); opacity: 1; }
+    50% { transform: translateY(0) translateX(10px); opacity: 0.9; }
+    75% { transform: translateY(10px) translateX(5px); opacity: 0.8; }
+  }
+
+  .technique-card {
+    @apply bg-cyber-darker border border-gray-700 rounded-md p-2 mb-1 cursor-pointer transition-all text-xs;
+  }
+
+  .technique-card:hover {
+    @apply bg-cyber-blue/10 transform scale-105 shadow-md;
+    box-shadow: 0 6px 16px rgba(0, 212, 255, 0.2);
+  }
+
+  .technique-card.active {
+    @apply bg-gradient-to-br from-cyber-red/20 to-cyber-gold/20 border-cyber-red;
+    animation: attackPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes attackPulse {
+    0%, 100% { box-shadow: 0 0 5px #FF073A; } 
+    50% { box-shadow: 0 0 20px #FF073A, 0 0 30px #FF073A; }
+  }
+
+  .node.compromised {
+    animation: compromisedPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes compromisedPulse {
+    0%, 100% { r: 8; }
+    50% { r: 12; }
+  }
+
+  .link.active {
+    animation: dataFlow 2s linear infinite;
+  }
+
+  @keyframes dataFlow {
+    0% { stroke-dasharray: 5,5; stroke-dashoffset: 10; }
+    100% { stroke-dasharray: 5,5; stroke-dashoffset: 0; }
+  }
+
+  .alert {
+    animation: slideInRight 0.5s ease;
+  }
+
+  @keyframes slideInRight {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  .typewriter {
+    overflow: hidden;
+    border-right: 2px solid #39FF14; 
+    white-space: nowrap;
+    animation: typewriter 3s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #39FF14; }
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    @apply absolute top-0 left-0 w-full h-full;
+  }
+
+  .glitch::before {
+    animation: glitch 0.2s infinite linear alternate-reverse;
+    @apply text-cyber-red z-[-1];
+  }
+
+  .glitch::after {
+    animation: glitch 0.2s infinite linear alternate-reverse;
+    @apply text-cyber-blue z-[-2];
+  }
+}
