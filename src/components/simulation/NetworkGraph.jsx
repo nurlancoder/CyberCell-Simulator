@@ -33,7 +33,7 @@ const NetworkGraph = ({ simulationState }) => {
       { source: 'Internal Net', target: 'Database' }
     ]
     
-    const link = svg.append('g')
+    svg.append('g')
       .selectAll('line')
       .data(links)
       .enter().append('line')
@@ -43,7 +43,7 @@ const NetworkGraph = ({ simulationState }) => {
       .attr('x2', d => nodes.find(n => n.id === d.target).x)
       .attr('y2', d => nodes.find(n => n.id === d.target).y)
     
-    const node = svg.append('g')
+    svg.append('g')
       .selectAll('circle')
       .data(nodes)
       .enter().append('circle')
@@ -52,7 +52,7 @@ const NetworkGraph = ({ simulationState }) => {
       .attr('cx', d => d.x)
       .attr('cy', d => d.y)
     
-    const labels = svg.append('g')
+    svg.append('g')
       .selectAll('text')
       .data(nodes)
       .enter().append('text')
