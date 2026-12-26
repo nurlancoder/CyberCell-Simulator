@@ -4,6 +4,10 @@ An interactive **MITRE ATT&CK** training platform that visualises the full tacti
 
 > Status: early build. The MITRE data layer currently runs on a curated in-memory set of tactics and techniques; it is structured so it can be swapped for the live MITRE ATT&CK dataset or a database without touching the UI.
 
+**Live demo:** https://cybercell-simulator.vercel.app
+
+The demo is the client only. The simulation runs in the browser there; live Socket.IO events and the AI explainer need the server from this repository.
+
 ## Features
 
 - **ATT&CK matrix** — all 12 enterprise tactics laid out as columns, each with its techniques; click a technique to open its details.
